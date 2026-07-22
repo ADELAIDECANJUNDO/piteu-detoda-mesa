@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-AO">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cultura Gastronómica — Pitéu de toda mesa</title>
+<meta name="description" content="Descobre os pratos típicos angolanos por região e o seu contexto cultural.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;700&family=Work+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="cabecalho">
+  <div class="envolucro barra-nav">
+    <a href="index.html" class="marca"><span class="marca__selo">🍲</span> Pitéu de toda mesa</a>
+    <nav class="nav-principal" aria-label="Navegação principal">
+      <a href="index.html">Início</a>
+      <a href="receitas.html">Receitas</a>
+      <a href="cultura.html" aria-current="page">Cultura</a>
+      <a href="galeria.html">Galeria</a>
+      <a href="blog.html">Blog</a>
+      <a href="sobre.html">Sobre nós</a>
+      <a href="contactos.html">Contactos</a>
+    </nav>
+    <div class="acoes-cabecalho">
+      <button class="botao-tema" data-botao-tema aria-label="Alternar modo escuro">🌙</button>
+      <button class="hamburguer" aria-label="Abrir menu" aria-expanded="false">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="seccao" style="padding-bottom:2rem;">
+    <div class="envolucro">
+      <p class="migalhas"><a href="index.html">Início</a> / Cultura gastronómica</p>
+      <span class="rotulo">Mais do que receitas</span>
+      <h1>Cultura gastronómica de Angola</h1>
+      <p style="max-width:640px;">Cada prato conta uma história: de onde vem, quando se come, e o que representa. Aqui exploramos o contexto por trás dos sabores nacionais.</p>
+    </div>
+  </section>
+
+  <section class="seccao seccao--alt" style="padding-top:0;">
+    <div class="envolucro grelha grelha--2" data-cultura-lista>
+      <!-- preenchido dinamicamente por script.js a partir de js/data.js -->
+    </div>
+  </section>
+
+  <section class="seccao">
+    <div class="envolucro">
+      <div class="cabecalho-seccao">
+        <span class="rotulo">Nossa Relevância</span>
+        <h2>Mapa de Análise</h2>
+        <p>Localização ilustrativa de mercados e zonas conhecidas pela sua cozinha tradicional em Luanda.</p>
+      </div>
+      <div class="mapa-caixa">
+        <!--
+          INTEGRAÇÃO COM GOOGLE MAPS
+          Substitui SUA_CHAVE_API pela tua chave da Google Maps Embed API
+          (Google Cloud Console → APIs e serviços → Credenciais).
+        -->
+        <iframe
+          loading="lazy"
+          allowfullscreen
+          referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps/embed/v1/place?key=SUA_CHAVE_API&q=Mercado+do+Kinaxixi,Luanda">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccao seccao--alt">
+    <div class="envolucro">
+      <div class="cabecalho-seccao centro">
+        <span class="rotulo">Por região</span>
+        <h2>Sabores de norte a sul</h2>
+      </div>
+      <div class="grelha grelha--3">
+        <div class="cartao">
+          <h3>Norte</h3>
+          <p>Pratos com forte presença de amendoim e óleo de palma, como a mengeleca e o kizaca.</p>
+        </div>
+        <div class="cartao">
+          <h3>Centro / Luanda</h3>
+          <p>O funge, a muamba e o mufete dominam a mesa, com forte ligação ao litoral.</p>
+        </div>
+        <div class="cartao">
+          <h3>Sul</h3>
+          <p>Pratos como a muteta refletem uma cozinha mais simples, centrada no feijão e no milho.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="envolucro">
+    <div class="grelha">
+      <div class="rodape-marca">
+        <a href="index.html" class="marca" style="color:#F3E4C6;"><span class="marca__selo">🍲</span> Pitéu de toda mesa</a>
+        <p>A plataforma de receitas nacionais que responde à pergunta: o que posso cozinhar com o que tenho?</p>
+        <div class="redes-sociais">
+          <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook">
+            <div class="cartao-categoria__icone">
+                         <img src="C:\Users\Delegate\Documents\piteu-de-toda-mesa\piteu\images\round-circle-blue-facebook-logo-with-long-shadow-on-a-transparent-background-free-png.webp" class="Facebo" alt="imagem1">
+
+          </div>
+          </a>
+          <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram">
+            <div class="cartao-categoria__icone">
+                         <img src="C:\Users\Delegate\Documents\piteu-de-toda-mesa\piteu\images\instagram-icon-logo-symbol-free-png.webp" class="Insta" alt="imagem2">
+
+          </div>
+          </a>
+          <a href="https://tiktok.com" target="_blank" rel="noopener" aria-label="TikTok">
+            <div class="cartao-categoria__icone">
+                         <img src="C:\Users\Delegate\Documents\piteu-de-toda-mesa\piteu\images\tiktok-logo-tikok-icon-transparent-tikok-app-logo-free-png.webp" class="Tik" alt="imagem2">
+
+          </div>
+          </a>
+          <a href="https://youtube.com" target="_blank" rel="noopener" aria-label="YouTube">
+                <div class="cartao-categoria__icone">
+                         <img src="C:\Users\Delegate\Documents\piteu-de-toda-mesa\piteu\images\YouTube-LOGO.png" class="You" alt="imagem4">
+
+          </div>
+          </a>
+        </div>
+      </div>
+      <div>
+        <h4>Explorar</h4>
+        <ul>
+          <li><a href="receitas.html">Receitas</a></li>
+          <li><a href="cultura.html">Cultura gastronómica</a></li>
+          <li><a href="galeria.html">Galeria</a></li>
+          <li><a href="blog.html">Blog</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Empresa</h4>
+        <ul>
+          <li><a href="sobre.html">Sobre nós</a></li>
+          <li><a href="testemunhos.html">Testemunhos</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="contactos.html">Contactos</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="privacidade.html">Política de privacidade</a></li>
+          <li><a href="termos.html">Termos e condições</a></li>
+          <li><a href="mapa-do-site.html">Mapa do site</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="rodape-baixo">
+      <span>© <span data-ano-atual>2026</span> Pitéu de toda mesa. Todos os direitos reservados.</span>
+      <span><a href="privacidade.html">Privacidade</a> · <a href="termos.html">Termos</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>

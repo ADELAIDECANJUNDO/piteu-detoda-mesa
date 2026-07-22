@@ -1,0 +1,605 @@
+
+/* ---------- 1. TOKENS ---------- */
+:root{
+   
+  --cor-fundo:            #FBF1DE;    
+  --cor-fundo-alt:         #F3E4C6;    
+  --cor-texto:             #2B1B12;    
+  --cor-texto-suave:       #5B4636;
+
+  --cor-brasa:             #C1440E;    
+  --cor-brasa-escura:      #8E3009;
+  --cor-dende:             #E8A33D;    
+  --cor-folha:             #2F6F4E;    
+  --cor-folha-escura:      #1F4D36;
+
+  --cor-linha:             rgba(43,27,18,0.14);
+  --cor-cartao-sombra:     rgba(43,27,18,0.16);
+
+  --fonte-display: "Fraunces", "Georgia", serif;
+  --fonte-corpo:   "Work Sans", "Segoe UI", sans-serif;
+  --fonte-mono:    "Space Mono", "Courier New", monospace;
+
+  --raio: 14px;
+  --raio-peq: 8px;
+  --max-largura: 1180px;
+  --transicao: 200ms ease;
+}
+
+/* ---------- modo escuro (aplicado) ---------- */
+html[data-tema="escuro"]{
+  --cor-fundo:        #1B1410;
+  --cor-fundo-alt:     #241A13;
+  --cor-texto:         #F3E4C6;
+  --cor-texto-suave:   #C9AF8E;
+
+  --cor-brasa:         #E8703A;
+  --cor-brasa-escura:  #C1440E;
+  --cor-dende:         #F2C169;
+  --cor-folha:         #4C9271;
+  --cor-folha-escura:  #2F6F4E;
+
+  --cor-linha:         rgba(243,228,198,0.14);
+  --cor-cartao-sombra: rgba(0,0,0,0.45);
+}
+
+/* ---------- 2. RESET ---------- */
+*, *::before, *::after{ box-sizing:border-box; }
+html{ scroll-behavior:smooth; }
+body{
+  margin:0;
+  background:var(--cor-fundo);
+  color:var(--cor-texto);
+  font-family:var(--fonte-corpo);
+  line-height:1.6;
+  transition:background var(--transicao), color var(--transicao);
+}
+img{ max-width:100%; display:block; }
+a{ color:inherit; text-decoration:none; }
+ul{ list-style:none; margin:0; padding:0; }
+button{ font-family:inherit; cursor:pointer; }
+input, select, textarea{ font-family:inherit; font-size:1rem; }
+
+@media (prefers-reduced-motion: reduce){
+  *{ animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important; }
+}
+
+/* foco visível para acessibilidade */
+a:focus-visible, button:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible{
+  outline:3px solid var(--cor-dende);
+  outline-offset:2px;
+}
+
+/* ---------- 3. TIPOGRAFIA ---------- */
+h1, h2, h3, h4{
+  font-family:var(--fonte-display);
+  font-weight:600;
+  line-height:1.15;
+  margin:0 0 0.5em;
+  color:var(--cor-texto);
+}
+h1{ font-size:clamp(2.2rem, 5vw, 3.6rem); }
+h2{ font-size:clamp(1.7rem, 3.4vw, 2.4rem); }
+h3{ font-size:1.35rem; }
+p{ margin:0 0 1em; color:var(--cor-texto-suave); }
+
+.rotulo{
+  font-family:var(--fonte-mono);
+  text-transform:uppercase;
+  letter-spacing:0.14em;
+  font-size:0.72rem;
+  color:var(--cor-brasa);
+  font-weight:700;
+}
+
+/* ---------- 4. LAYOUT ---------- */
+.envolucro{
+  width:100%;
+  max-width:var(--max-largura);
+  margin:0 auto;
+  padding:0 1.5rem;
+}
+.seccao{ padding:4.5rem 0; }
+.seccao--alt{ background:var(--cor-fundo-alt); }
+.seccao--brasa{
+  background:linear-gradient(135deg, var(--cor-brasa) 0%, var(--cor-brasa-escura) 100%);
+  color:#FBF1DE;
+}
+.seccao--brasa h2, .seccao--brasa p{ color:#FBF1DE; }
+
+.cabecalho-seccao{ max-width:640px; margin-bottom:2.5rem; }
+.cabecalho-seccao.centro{ margin-left:auto; margin-right:auto; text-align:center; }
+
+.grelha{
+  display:grid;
+  gap:1.75rem;
+}
+.grelha--3{ grid-template-columns:repeat(3, 1fr); }
+.grelha--4{ grid-template-columns:repeat(4, 1fr); }
+.grelha--2{ grid-template-columns:repeat(2, 1fr); }
+
+/* ---------- 5. CABEÇALHO / NAVEGAÇÃO ---------- */
+.cabecalho{
+  position:sticky; top:0; z-index:100;
+  background:var(--cor-fundo);
+  border-bottom:1px solid var(--cor-linha);
+  backdrop-filter:blur(6px);
+}
+.barra-nav{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:1rem 0;
+  gap:1rem;
+}
+.marca{
+  display:flex; align-items:center; gap:0.6rem;
+  font-family:var(--fonte-display);
+  font-size:1.4rem; font-weight:700;
+}
+.marca__selo{
+  width:40px; height:40px; border-radius:50%;
+  background:radial-gradient(circle at 30% 30%, var(--cor-dende), var(--cor-brasa) 70%);
+  display:flex; align-items:center; justify-content:center;
+  font-size:1.2rem;
+  box-shadow:0 3px 8px var(--cor-cartao-sombra);
+  flex-shrink:0;
+}
+.nav-principal{
+  display:flex; gap:1.6rem; align-items:center;
+}
+.nav-principal a{
+  font-size:0.95rem; font-weight:600;
+  padding:0.4rem 0.1rem;
+  border-bottom:2px solid transparent;
+  transition:border-color var(--transicao), color var(--transicao);
+}
+.nav-principal a:hover, .nav-principal a[aria-current="page"]{
+  border-color:var(--cor-brasa);
+  color:var(--cor-brasa);
+}
+.acoes-cabecalho{ display:flex; align-items:center; gap:0.8rem; }
+
+.botao-tema{
+  width:42px; height:42px; border-radius:50%;
+  border:1px solid var(--cor-linha);
+  background:var(--cor-fundo-alt);
+  display:flex; align-items:center; justify-content:center;
+  font-size:1.1rem;
+  transition:transform var(--transicao);
+}
+.botao-tema:hover{ transform:rotate(18deg) scale(1.05); }
+
+.hamburguer{
+  display:none;
+  width:42px; height:42px; border-radius:50%;
+  border:1px solid var(--cor-linha); background:var(--cor-fundo-alt);
+  font-size:1.2rem;
+}
+
+/* ---------- 6. RODAPÉ ---------- */
+.rodape{
+  background:#1B1410;
+  color:#F3E4C6;
+  padding:3.5rem 0 1.5rem;
+}
+.rodape a{ color:#F3E4C6; }
+.rodape .grelha{ grid-template-columns:2fr 1fr 1fr 1fr; margin-bottom:2.5rem; }
+.rodape h4{ color:var(--cor-dende); font-size:1rem; margin-bottom:0.9rem; font-family:var(--fonte-mono); text-transform:uppercase; letter-spacing:0.08em; }
+.rodape li{ margin-bottom:0.55rem; }
+.rodape li a:hover{ color:var(--cor-dende); }
+.rodape-marca p{ color:#C9AF8E; max-width:320px; }
+.redes-sociais{ display:flex; gap:0.7rem; margin-top:1rem; }
+.redes-sociais a{
+  width:38px; height:38px; border-radius:50%;
+  border:1px solid rgba(243,228,198,0.25);
+  display:flex; align-items:center; justify-content:center;
+  transition:background var(--transicao);
+}
+.redes-sociais a:hover{ background:var(--cor-brasa); }
+.rodape-baixo{
+  border-top:1px solid rgba(243,228,198,0.15);
+  padding-top:1.5rem;
+  display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.6rem;
+  font-size:0.85rem; color:#C9AF8E;
+}
+
+  .img{
+    height: 100%;
+    width: 50px;
+    object-fit: cover;
+  }
+  .carrosele{
+    height: 100%;
+    width: 500;
+    object-fit: cover;
+  }
+  .PratoPrinci{
+    height: 100%;
+    width: 600;
+    object-fit: cover;
+  }
+  .Sobremesa{
+    height: 100%;
+    width: 600;
+    object-fit: cover;
+  }
+  
+  .Facebo{
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+  }
+
+  .Insta{
+    height: 100%;
+    width: 2000px;
+    object-fit: cover;
+  }
+  .Tik{
+    height: 100%;
+    width: 2000px;
+    object-fit: cover;
+  }
+    .You{
+    height: 100%;
+    width: 100px;
+    object-fit: cover;
+  }
+.rodape-baixo a{ opacity:0.85; }
+.rodape-baixo a:hover{ opacity:1; text-decoration:underline; }
+
+/* newsletter no rodapé */
+.form-newsletter{ display:flex; gap:0.5rem; margin-top:0.9rem; flex-wrap:wrap; }
+.form-newsletter input{
+  flex:1; min-width:180px;
+  padding:0.7rem 0.9rem; border-radius:var(--raio-peq);
+  border:1px solid rgba(243,228,198,0.25);
+  background:rgba(243,228,198,0.06); color:#F3E4C6;
+}
+.form-newsletter input::placeholder{ color:#C9AF8E; }
+
+/* ---------- 7. COMPONENTES ---------- */
+.botao{
+  display:inline-flex; align-items:center; gap:0.5rem;
+  padding:0.85rem 1.6rem;
+  border-radius:999px;
+  font-weight:700; font-size:0.95rem;
+  border:2px solid transparent;
+  transition:transform var(--transicao), box-shadow var(--transicao), background var(--transicao);
+}
+.botao--primario{
+  background:var(--cor-brasa); color:#FBF1DE;
+  box-shadow:0 6px 16px rgba(193,68,14,0.35);
+}
+.botao--primario:hover{ transform:translateY(-2px); box-shadow:0 10px 22px rgba(193,68,14,0.45); }
+.botao--secundario{
+  background:transparent; border-color:var(--cor-texto);
+  color:var(--cor-texto);
+}
+.botao--secundario:hover{ background:var(--cor-texto); color:var(--cor-fundo); }
+.botao--claro{ background:#FBF1DE; color:var(--cor-brasa-escura); }
+.botao--bloco{ width:100%; justify-content:center; }
+
+.cartao{
+  background:var(--cor-fundo-alt);
+  border-radius:var(--raio);
+  padding:1.6rem;
+  box-shadow:0 10px 24px var(--cor-cartao-sombra);
+  border:1px solid var(--cor-linha);
+}
+
+/* cartão de receita — estilo "ficha de índice" */
+.cartao-receita{
+  position:relative;
+  background:var(--cor-fundo-alt);
+  border-radius:var(--raio);
+  overflow:hidden;
+  border:1px solid var(--cor-linha);
+  box-shadow:0 10px 24px var(--cor-cartao-sombra);
+  transition:transform var(--transicao), box-shadow var(--transicao);
+  display:flex; flex-direction:column;
+}
+.cartao-receita:hover{ transform:translateY(-6px); box-shadow:0 16px 32px var(--cor-cartao-sombra); }
+.cartao-receita__img{
+  height:170px; width:100%;
+  background:linear-gradient(135deg, var(--cor-dende), var(--cor-brasa));
+  display:flex; align-items:center; justify-content:center;
+  font-size:2.6rem;
+}
+.cartao-receita__corpo{ padding:1.3rem; flex:1; display:flex; flex-direction:column; gap:0.5rem; }
+.cartao-receita__meta{
+  display:flex; gap:0.7rem; flex-wrap:wrap;
+  font-family:var(--fonte-mono); font-size:0.72rem;
+  color:var(--cor-texto-suave);
+}
+.cartao-receita__regiao{
+  position:absolute; top:0.8rem; left:0.8rem;
+  background:rgba(27,20,16,0.75); color:#FBF1DE;
+  font-family:var(--fonte-mono); font-size:0.68rem;
+  padding:0.25rem 0.6rem; border-radius:999px;
+  text-transform:uppercase; letter-spacing:0.06em;
+}
+
+.crachá{
+  display:inline-flex; align-items:center; gap:0.35rem;
+  font-family:var(--fonte-mono); font-size:0.72rem;
+  padding:0.25rem 0.6rem; border-radius:999px;
+  border:1px solid var(--cor-linha);
+}
+.crachá--completo{ background:rgba(47,111,78,0.15); color:var(--cor-folha); border-color:var(--cor-folha); }
+.crachá--parcial{ background:rgba(232,163,61,0.18); color:var(--cor-brasa-escura); border-color:var(--cor-dende); }
+
+/* categorias na home */
+.cartao-categoria{
+  text-align:center; padding:2rem 1rem;
+  border-radius:var(--raio);
+  background:var(--cor-fundo-alt);
+  border:1px solid var(--cor-linha);
+  transition:transform var(--transicao), border-color var(--transicao);
+}
+.cartao-categoria:hover{ transform:translateY(-4px); border-color:var(--cor-brasa); }
+.cartao-categoria__icone{ font-size:2.2rem; margin-bottom:0.6rem; }
+
+/* formulários genéricos */
+.campo{ margin-bottom:1.2rem; display:flex; flex-direction:column; gap:0.4rem; }
+.campo label{ font-weight:700; font-size:0.9rem; }
+.campo input, .campo select, .campo textarea{
+  padding:0.8rem 1rem;
+  border-radius:var(--raio-peq);
+  border:1px solid var(--cor-linha);
+  background:var(--cor-fundo);
+  color:var(--cor-texto);
+}
+.campo small{ color:var(--cor-texto-suave); font-size:0.8rem; }
+
+/* accordion FAQ */
+.faq-item{
+  border-bottom:1px solid var(--cor-linha);
+}
+.faq-pergunta{
+  width:100%; background:none; border:none; text-align:left;
+  padding:1.2rem 0; display:flex; justify-content:space-between; align-items:center;
+  font-family:var(--fonte-display); font-size:1.1rem; font-weight:600; color:var(--cor-texto);
+}
+.faq-pergunta__icone{ transition:transform var(--transicao); font-size:1.3rem; color:var(--cor-brasa); }
+.faq-item.aberto .faq-pergunta__icone{ transform:rotate(45deg); }
+.faq-resposta{
+  max-height:0; overflow:hidden; transition:max-height 260ms ease;
+}
+.faq-resposta__conteudo{ padding-bottom:1.2rem; color:var(--cor-texto-suave); }
+
+/* badges / tags de ingredientes selecionáveis */
+.etiqueta-ingrediente{
+  display:inline-flex; align-items:center; gap:0.4rem;
+  padding:0.55rem 1rem; border-radius:999px;
+  border:1.5px solid var(--cor-linha);
+  background:var(--cor-fundo-alt);
+  font-size:0.9rem; font-weight:600;
+  transition:all var(--transicao);
+}
+.etiqueta-ingrediente:hover{ border-color:var(--cor-dende); }
+.etiqueta-ingrediente.selecionada{
+  background:var(--cor-folha); border-color:var(--cor-folha); color:#FBF1DE;
+}
+
+/* ---------- 8. SECÇÕES ESPECÍFICAS ---------- */
+
+/* HERO */
+.hero{
+  padding:4.5rem 0 3.5rem;
+  position:relative;
+  overflow:hidden;
+}
+.hero::before{
+  content:"";
+  position:absolute; inset:0;
+  background:
+    radial-gradient(circle at 85% 15%, rgba(232,163,61,0.28), transparent 45%),
+    radial-gradient(circle at 8% 85%, rgba(255, 12, 12, 0.22), transparent 45%);
+  pointer-events:none;
+}
+.hero__conteudo{ position:relative; max-width:100%; }
+.hero__prato-flutuante{
+  position:absolute; right: 1px; top: 12px;
+  width: 800px; height:60%; border: radius 10px;
+  background:conic-gradient(from 100deg, var(--cor-brasa), var(--cor-dende), var(--cor-folha), var(--cor-brasa));
+  display:flex; align-items:center; justify-content:center;
+  font-size:5rem;
+  box-shadow:0 20px 50px var(--cor-cartao-sombra);
+  animation:girar-devagar 26s linear infinite;
+}
+@keyframes girar-devagar{ from{ transform:rotate(0deg);} to{ transform:rotate(70deg);} }
+
+/* barra de pesquisa */
+.barra-pesquisa{
+  display:flex; gap:0.6rem; margin-top:2rem; max-width:520px;
+  background:var(--cor-fundo-alt);
+  border:1px solid var(--cor-linha);
+  border-radius:999px; padding:0.4rem;
+}
+.barra-pesquisa input{
+  flex:1; border:none; background:none; padding:0.6rem 1rem; color:var(--cor-texto);
+}
+.barra-pesquisa input:focus{ outline:none; }
+.barra-pesquisa button{
+  border:none; background:var(--cor-brasa); color:#FBF1DE;
+  border-radius:999px; padding:0.6rem 1.3rem; font-weight:700;
+}
+
+/* "O que tenho em casa?" — prateleira interativa */
+.prateleira{
+  background:var(--cor-fundo-alt);
+  border-radius:var(--raio);
+  border:1px solid var(--cor-linha);
+  padding:2rem;
+}
+.prateleira__lista{ display:flex; flex-wrap:wrap; gap:0.6rem; margin:1.2rem 0 1.8rem; }
+.prateleira__resultados{ margin-top:2rem; }
+.prateleira__vazio{
+  text-align:center; padding:2.5rem 1rem; color:var(--cor-texto-suave);
+  border:2px dashed var(--cor-linha); border-radius:var(--raio);
+}
+
+/* Filtros da página de receitas */
+.filtros-receitas{ display:flex; gap:0.8rem; flex-wrap:wrap; margin-bottom:2rem; }
+.filtro-select{
+  padding:0.65rem 1rem; border-radius:var(--raio-peq);
+  border:1px solid var(--cor-linha); background:var(--cor-fundo-alt); color:var(--cor-texto);
+}
+
+/* página de receita individual */
+.receita-cabecalho{
+  display:grid; grid-template-columns:1.1fr 1fr; gap:2.5rem; align-items:center;
+}
+.receita-visual{
+  height:280px; border-radius:var(--raio);
+  background:conic-gradient(from 140deg, var(--cor-brasa), var(--cor-dende), var(--cor-folha));
+  display:flex; align-items:center; justify-content:center; font-size:5.5rem;
+  box-shadow:0 16px 36px var(--cor-cartao-sombra);
+}
+.receita-meta-grid{ display:flex; gap:1.5rem; flex-wrap:wrap; margin:1.2rem 0; }
+.receita-meta-item{ font-family:var(--fonte-mono); font-size:0.85rem; }
+.receita-meta-item strong{ display:block; font-family:var(--fonte-corpo); font-size:1rem; color:var(--cor-texto); }
+
+.lista-ingredientes{ display:flex; flex-direction:column; gap:0.6rem; }
+.lista-ingredientes li{
+  display:flex; align-items:center; gap:0.7rem;
+  padding:0.6rem 0.9rem; border-radius:var(--raio-peq);
+  background:var(--cor-fundo-alt); border:1px solid var(--cor-linha);
+}
+.passos-preparo{ counter-reset:passo; display:flex; flex-direction:column; gap:1.2rem; }
+.passos-preparo li{
+  counter-increment:passo;
+  position:relative; padding-left:3rem;
+}
+.passos-preparo li::before{
+  content:counter(passo);
+  position:absolute; left:0; top:-0.1rem;
+  width:2.2rem; height:2.2rem; border-radius:50%;
+  background:var(--cor-brasa); color:#FBF1DE;
+  display:flex; align-items:center; justify-content:center;
+  font-family:var(--fonte-mono); font-weight:700;
+}
+.caixa-substituicao{
+  background:rgba(47,111,78,0.12); border:1px dashed var(--cor-folha);
+  border-radius:var(--raio-peq); padding:1rem 1.2rem; margin-top:1.5rem;
+}
+
+/* carrossel simples */
+.carrossel{ position:relative; overflow:hidden; border-radius:var(--raio); }
+.carrossel__pista{ display:flex; transition:transform 420ms ease; }
+.carrossel__slide{ min-width:100%; padding:2.5rem; display:flex; flex-direction:column; gap:1rem; }
+.carrossel__controlos{ display:flex; justify-content:center; gap:0.6rem; margin-top:1rem; }
+.carrossel__ponto{
+  width:10px; height:10px; border-radius:50%; border:none;
+  background:var(--cor-linha);
+}
+.carrossel__ponto.ativo{ background:var(--cor-brasa); }
+.carrossel__seta{
+  position:absolute; top:50%; transform:translateY(-50%);
+  width:42px; height:42px; border-radius:50%; border:none;
+  background:var(--cor-fundo); box-shadow:0 6px 16px var(--cor-cartao-sombra);
+  font-size:1.1rem;
+}
+.carrossel__seta--esq{ left:0.8rem; }
+.carrossel__seta--dir{ right:0.8rem; }
+
+/* galeria */
+.galeria-grelha{
+  columns:4 220px; column-gap:1rem;
+}
+.galeria-item{
+  break-inside:avoid; margin-bottom:1rem; border-radius:var(--raio-peq);
+  overflow:hidden; position:relative; cursor:pointer;
+}
+.galeria-item__placeholder{
+  width:100%; display:flex; align-items:center; justify-content:center;
+  font-size:2.4rem; color:#FBF1DE;
+}
+.lightbox{
+  position:fixed; inset:0; background:rgba(27,20,16,0.9);
+  display:none; align-items:center; justify-content:center; z-index:200;
+  padding:2rem;
+}
+.lightbox.aberta{ display:flex; }
+.lightbox__caixa{ max-width:640px; text-align:center; color:#FBF1DE; }
+.lightbox__fechar{
+  position:absolute; top:1.5rem; right:1.5rem;
+  background:none; border:1px solid #FBF1DE; color:#FBF1DE;
+  border-radius:50%; width:42px; height:42px; font-size:1.2rem;
+}
+
+/* mapa */
+.mapa-caixa{
+  border-radius:var(--raio); overflow:hidden; border:1px solid var(--cor-linha);
+  aspect-ratio:16/9; width:100%;
+}
+.mapa-caixa iframe{ width:100%; height:100%; border:0; }
+
+/* blog */
+.artigo-card{ display:flex; flex-direction:column; gap:0.6rem; }
+.artigo-card__data{ font-family:var(--fonte-mono); font-size:0.75rem; color:var(--cor-brasa); }
+
+/* testemunhos */
+.testemunho{
+  background:var(--cor-fundo-alt); border-radius:var(--raio); padding:1.8rem;
+  border:1px solid var(--cor-linha);
+}
+.testemunho__estrelas{ color:var(--cor-dende); letter-spacing:0.1em; margin-bottom:0.6rem; }
+.testemunho__autor{ display:flex; align-items:center; gap:0.7rem; margin-top:1rem; }
+.avatar-iniciais{
+  width:42px; height:42px; border-radius:50%;
+  background:var(--cor-folha); color:#FBF1DE;
+  display:flex; align-items:center; justify-content:center; font-weight:700;
+  font-family:var(--fonte-mono); flex-shrink:0;
+}
+
+/* páginas legais / mapa do site */
+.conteudo-legal h2{ margin-top:2rem; }
+.conteudo-legal{ max-width:760px; }
+.mapa-site-lista a{
+  display:block; padding:0.5rem 0; border-bottom:1px dashed var(--cor-linha);
+}
+
+/* 404 */
+.pagina-404{
+  min-height:60vh; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; text-align:center; gap:1rem;
+}
+.pagina-404__numero{
+  font-family:var(--fonte-display); font-size:clamp(5rem, 18vw, 10rem);
+  background:conic-gradient(from 220deg, var(--cor-brasa), var(--cor-dende), var(--cor-folha));
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+  line-height:1;
+}
+
+/* breadcrumb utilitário */
+.migalhas{ font-family:var(--fonte-mono); font-size:0.8rem; color:var(--cor-texto-suave); margin-bottom:1rem; }
+.migalhas a:hover{ color:var(--cor-brasa); }
+
+/* ---------- 10. RESPONSIVIDADE ---------- */
+@media (max-width:960px){
+  .rodape .grelha{ grid-template-columns:1fr 1fr; }
+  .grelha--4{ grid-template-columns:repeat(2, 1fr); }
+  .grelha--3{ grid-template-columns:repeat(2, 1fr); }
+  .receita-cabecalho{ grid-template-columns:1fr; }
+  .hero__prato-flutuante{ display:none; }
+}
+
+@media (max-width:720px){
+  .nav-principal{
+    position:fixed; top:72px; left:0; right:0; bottom:0;
+    background:var(--cor-fundo);
+    flex-direction:column; align-items:flex-start;
+    padding:2rem 1.5rem; gap:1.4rem;
+    transform:translateX(-100%);
+    transition:transform var(--transicao);
+    border-top:1px solid var(--cor-linha);
+  }
+  .nav-principal.aberta{ transform:translateX(0); }
+  .hamburguer{ display:flex; align-items:center; justify-content:center; }
+  .grelha--4, .grelha--3, .grelha--2{ grid-template-columns:1fr; }
+  .rodape .grelha{ grid-template-columns:1fr; gap:2rem; }
+  .galeria-grelha{ columns:2 160px; }
+  .receita-visual{ height:200px; font-size:3.5rem; }
+}
